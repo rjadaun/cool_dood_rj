@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Toaster } from "sonner";
 import { serif, sans } from "./fonts";
 import { getSettings } from "@/lib/queries/settings";
@@ -20,6 +21,16 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-K9CGN56Z"
+          strategy="beforeInteractive"
+        />
+        <Script id="google-tag-initialization" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         {children}
         <Toaster
           position="bottom-right"
