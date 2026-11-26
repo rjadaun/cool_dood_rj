@@ -26,6 +26,9 @@ export async function buildMetadata(input: BuildMetaInput = {}): Promise<Metadat
   return {
     title,
     description: description ?? undefined,
+    verification: {
+      google: "dEZXFpoS1TUakNXAUN_87CE3-_3mQmAN4MrDbVW5g_A",
+    },
     metadataBase: new URL(absoluteUrl("/")),
     alternates: { canonical: url },
     robots: input.noIndex ? { index: false, follow: false } : undefined,
